@@ -13,7 +13,8 @@ import {
   faTrophy,
   faStar,
   faPlay,
-  faChevronRight
+  faChevronRight,
+  faArrowDown
 } from '@fortawesome/free-solid-svg-icons';
 
 export default function HomePage() {

@@ -83,7 +83,10 @@ export default function Footer() {
           <p>
             © {new Date().getFullYear()} {site.name}. All rights reserved.
           </p>
-          <div className="flex gap-6">
+          <div className="flex flex-wrap gap-x-6 gap-y-2">
+            <Link href="/achievements" className="hover:text-bone">
+              Achievements
+            </Link>
             <Link href="/terms" className="hover:text-bone">
               Gym Rules & Terms
             </Link>

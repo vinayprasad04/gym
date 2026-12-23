@@ -9,6 +9,7 @@ import Logo from './Logo';
 const links = [
   { href: '/', label: 'Home' },
   { href: '/training', label: 'Training' },
+  { href: '/achievements', label: 'Achievements' },
   { href: '/pricing', label: 'Pricing' },
   { href: '/about', label: 'About' },
   { href: '/contact', label: 'Contact' },
@@ -48,7 +49,7 @@ export default function Header() {
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 md:h-20">
         <Logo />
 
-        <nav className="hidden items-center gap-8 md:flex" aria-label="Main">
+        <nav className="hidden items-center gap-6 lg:flex xl:gap-8" aria-label="Main">
           {links.map((l) => {
             const active = l.href === '/' ? pathname === '/' : pathname.startsWith(l.href);
             return (
@@ -70,7 +71,7 @@ export default function Header() {
 
         <button
           type="button"
-          className="relative h-10 w-10 md:hidden"
+          className="relative h-10 w-10 lg:hidden"
           aria-label={open ? 'Close menu' : 'Open menu'}
           aria-expanded={open}
           onClick={() => setOpen((o) => !o)}
@@ -82,7 +83,7 @@ export default function Header() {
       </div>
 
       {open && (
-        <nav className="h-[calc(100dvh-4rem)] border-t border-ink-line bg-ink px-5 pb-10 pt-6 md:hidden" aria-label="Mobile">
+        <nav className="h-[calc(100dvh-4rem)] overflow-y-auto border-t border-ink-line bg-ink px-5 pb-10 pt-6 md:h-[calc(100dvh-5rem)] lg:hidden" aria-label="Mobile">
           <ul className="space-y-1">
             {links.map((l) => (
               <li key={l.href}>

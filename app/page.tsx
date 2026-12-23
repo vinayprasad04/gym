@@ -143,6 +143,29 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* Achievements teaser */}
+      <section className="border-y border-ink-line bg-ink-2">
+        <div className="mx-auto grid max-w-7xl items-center gap-10 px-5 py-20 md:py-24 lg:grid-cols-12">
+          <div className="lg:col-span-7">
+            <SectionTitle eyebrow="Achievements">
+              {site.yearsRunning} years.
+              <br />
+              <span className="text-blood-light">National-level</span> winners.
+            </SectionTitle>
+          </div>
+          <Reveal delay={0.1} className="lg:col-span-5">
+            <p className="text-lg text-bone/70">
+              Members trained here have won awards from local competitions up to national level, and almost every month
+              someone brings a new one back to show {site.owner}.
+            </p>
+            <Link href="/achievements" className="btn-blood group mt-8">
+              See our achievements
+              <span className="transition-transform group-hover:translate-x-1">→</span>
+            </Link>
+          </Reveal>
+        </div>
+      </section>
+
       {/* Unisex */}
       <section className="grain relative overflow-hidden">
         <div className="grid lg:grid-cols-2">

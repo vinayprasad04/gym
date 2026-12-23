@@ -25,6 +25,10 @@ export const site = {
 
   monthlyFee: 1000,
 
+  // How long the gym has been running, as shown on the site (e.g. '10+', '12', '15').
+  // Set the exact number once confirmed with the owner.
+  yearsRunning: '10+',
+
   // Google Maps "Share → Embed a map" src for the gym's listing (contact page)
   mapEmbed:
     'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d13997.751394739416!2d77.0648171871582!3d28.706458100000006!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390d07b6bd2310e5%3A0x2b46703b1cc4fbf2!2sMuscle%20build%20unisex%20gym!5e0!3m2!1sen!2sin!4v1798031071327!5m2!1sen!2sin',
@@ -117,3 +121,17 @@ export const programs: Program[] = [
     includes: ['Detailed prep programming', 'Diet and peak-week planning', 'Posing practice', 'Close, frequent check-ins'],
   },
 ];
+
+export type Achievement = {
+  name: string; // the member who won
+  title: string; // e.g. 'Gold, 75 kg Men's Physique'
+  event: string; // e.g. 'Delhi State Bodybuilding Championship'
+  level: 'local' | 'national';
+  year: number;
+  image?: string; // optional photo in /public/images, e.g. '/images/winners/rahul-2025.jpg'
+};
+
+// Wall of Fame on the Achievements page. Add REAL results only, newest first.
+// The wall stays hidden while this list is empty. Example:
+//   { name: 'Rahul Kumar', title: 'Gold, 75 kg', event: 'Delhi State Championship', level: 'local', year: 2025 },
+export const achievements: Achievement[] = [];

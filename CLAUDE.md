@@ -18,13 +18,15 @@ npm run cron-run     # scripts/cron.ts: one-off expiry reminder run
 npx tsx scripts/seed-simple.ts   # like seed-users, but loads .env.local itself via dotenv
 ```
 
-There is no test suite. Scripts run through `tsx`. `seed.ts` and `seed-users.ts` do not load `.env.local` themselves, so `MONGODB_URI` must already be in the environment. `seed-simple.ts` loads it.
+There is no test suite. `npm run build` must pass before pushing: Vercel deploys `main` and fails on type errors. Don't run `next build` while `next dev` is running; they share `.next` and the dev server then serves stale fonts and chunks. Scripts run through `tsx`. `seed.ts` and `seed-users.ts` do not load `.env.local` themselves, so `MONGODB_URI` must already be in the environment. `seed-simple.ts` loads it.
 
 ## Environment
 
-Copy `env.example` to `.env.local`. These variables are required at import time, so the app throws immediately without them:
-- `MONGODB_URI` (in `lib/mongodb.ts`)
-- `JWT_SECRET` (in `lib/auth-utils.ts`)
+Copy `env.example` to `.env.local`. These are checked when first used, not at import, so the build and the public pages work without them:
+- `MONGODB_URI` (in `lib/mongodb.ts`, thrown by `connectDB()`)
+- `JWT_SECRET` (in `lib/auth-utils.ts`, thrown when a token is signed or verified)
+
+Keep it that way: Vercel builds without a `.env` file.
 
 Also used: `NEXTAUTH_SECRET`, `NEXTAUTH_URL`, `SITE_URL` (links in emails), `SMTP_*` and `TELEGRAM_BOT_TOKEN` / `TELEGRAM_ADMIN_CHAT_ID`. Email and Telegram are optional and become no-ops when they are not configured. `.env` and `.env*.local` are gitignored. Never commit secrets.
 
@@ -39,8 +41,9 @@ Also used: `NEXTAUTH_SECRET`, `NEXTAUTH_URL`, `SITE_URL` (links in emails), `SMT
 
 ## Public website
 
-- Pages: `/` (`components/HomeHero.tsx`), `/training`, `/pricing`, `/about`, `/contact`, `/terms`. All wrap `components/Layout` (Header + Footer).
+- Pages: `/` (`components/HomeHero.tsx`), `/training`, `/achievements`, `/pricing`, `/about`, `/contact`, `/terms`. All wrap `components/Layout` (Header + Footer).
 - **All gym details live in `lib/site.ts`**: name, address, phone (also used for WhatsApp), hours, monthly fee, map embed, and the `programs` array of personal-training categories. The Training page, home cards, footer and contact-form options all read from it. Empty fields are hidden on purpose; don't invent values.
+- Achievements: `site.yearsRunning` and the `achievements` array in `lib/site.ts` drive `/achievements`. The Wall of Fame section renders only when the array has entries. Add real, confirmed results only; never invent winners, medals or counts.
 - Theme: dark `ink` background, `bone` text, `blood` red accent (`tailwind.config.js`). Use `blood` (DEFAULT) for filled surfaces with white text, and `blood-light` for red text on dark backgrounds (contrast). Fonts: Anton (`font-display`, `.display`) and Inter, via CSS variables set in `app/layout.tsx`.
 - Shared UI: `components/Blocks.tsx` (`PageHero`, `Marquee`, `SectionTitle`, `CtaBand`) and the `.btn-blood`, `.btn-ghost`, `.card`, `.field` and `.eyebrow` classes in `app/globals.css`.
 - Motion uses framer-motion. `Reveal` fades content in on scroll, and `variant="image"` gives photos a wipe reveal. `HomeHero` and `PageHero` add parallax and headline animation. Every animation checks `useReducedMotion`. Keep that.
@@ -67,7 +70,6 @@ When changing auth or membership logic, confirm which stack the surrounding code
 
 ## Known issues (don't "discover" these as regressions)
 
-- `lib/auth.ts` sets `pages.signUp`, which is not a NextAuth option.
 - `app/dashboard/page.tsx` imports and renders `app/admin/users/page.tsx`. `/admin/users` redirects to `/admin/login`, which does not exist.
 - The public header no longer links to any login page. The member and auth pages still use the old FitZone branding and blue `primary` colors.
 - The README describes the legacy email/NextAuth flow and its demo accounts (`admin@gym.local`).

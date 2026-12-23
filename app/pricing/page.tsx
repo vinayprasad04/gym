@@ -1,213 +1,135 @@
-'use client';
-
-import { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faDumbbell, faCheck, faChevronRight, faBolt, faFire, faTrophy } from '@fortawesome/free-solid-svg-icons';
-import axios from 'axios';
-import Layout from '../../components/Layout';
+import Layout from '@/components/Layout';
+import Reveal from '@/components/Reveal';
+import { CtaBand, PageHero, SectionTitle } from '@/components/Blocks';
+import { site } from '@/lib/site';
 
-interface Plan {
-  _id: string;
-  name: string;
-  price: number;
-  durationInDays: number;
-  benefits: string[];
-}
+export const metadata = {
+  title: `Pricing | ${site.name}`,
+  description: `Gym membership at ₹${site.monthlyFee}/month. Personal training priced per client with coach ${site.owner}.`,
+};
+
+const fee = `₹${site.monthlyFee.toLocaleString('en-IN')}`;
+
+const membership = [
+  'Full access to the gym floor',
+  'Free weights, barbells and racks',
+  'Strength machines',
+  'Open to men and women',
+];
+
+const ptFactors = [
+  { title: 'Your goal', text: 'Muscle gain, fat loss, strength or contest prep each need a different level of planning.' },
+  { title: 'Sessions per week', text: 'How many coached sessions you want with ' + site.owner + ' each week.' },
+  { title: 'Plan length', text: 'A short starter block or a longer program with regular check-ins.' },
+  { title: 'Diet support', text: 'Whether you want diet planning and tracking alongside your training.' },
+];
+
+const faqs = [
+  {
+    q: 'Why is the personal training price not listed?',
+    a: `Because no two clients need the same thing. A beginner learning the basics and an athlete preparing for a show need very different amounts of coaching. ${site.owner} gives you a price after understanding your goal.`,
+  },
+  {
+    q: 'I have never been to a gym. Is this for me?',
+    a: 'Yes. Beginner Foundations exists exactly for that. You will learn the movements properly from day one.',
+  },
+  {
+    q: 'Can women train here?',
+    a: `Yes. ${site.name} is a unisex gym, and women get the same serious coaching, with programs built around their goals.`,
+  },
+  {
+    q: 'How do I join?',
+    a: 'Fill in the contact form or visit the gym. We will get back to you, show you around and help you pick a plan.',
+  },
+];
 
 export default function PricingPage() {
-  const [plans, setPlans] = useState<Plan[]>([]);
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    fetchPlans();
-  }, []);
-
-  const fetchPlans = async () => {
-    try {
-      const response = await axios.get('/api/plans');
-      setPlans(response.data);
-    } catch (error) {
-      console.error('Error fetching plans:', error);
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  const getDurationText = (days: number) => {
-    if (days === 30) return '1 Month';
-    if (days === 90) return '3 Months';
-    if (days === 180) return '6 Months';
-    if (days === 365) return '1 Year';
-    return `${days} Days`;
-  };
-
-  const isPopular = (planName: string) => {
-    return planName.toLowerCase().includes('3-month');
-  };
-
   return (
     <Layout>
-      {/* Hero Section */}
-      <section className="relative min-h-[60vh] flex items-center justify-center bg-gradient-to-br from-black via-gray-900 to-red-900/50">
-        <div className="absolute inset-0 bg-[url('data:image/svg+xml,%3Csvg%20width%3D%2260%22%20height%3D%2260%22%20viewBox%3D%220%200%2060%2060%22%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%3E%3Cg%20fill%3D%22none%22%20fill-rule%3D%22evenodd%22%3E%3Cg%20fill%3D%22%23ef4444%22%20fill-opacity%3D%220.1%22%3E%3Ccircle%20cx%3D%2230%22%20cy%3D%2230%22%20r%3D%222%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E')] opacity-20"></div>
-        <div className="relative z-10 max-w-7xl mx-auto px-4 text-center">
-          <h1 className="text-6xl md:text-7xl font-black mb-6 bg-gradient-to-r from-white via-red-100 to-red-300 bg-clip-text text-transparent">
-            MEMBERSHIP PLANS
-          </h1>
-          <p className="text-2xl mb-8 text-gray-300 font-light">
-            Choose the perfect plan for your <span className="text-red-400 font-semibold">fitness journey</span>
-          </p>
-        </div>
-      </section>
+      <PageHero
+        eyebrow="Pricing"
+        title="Invest in"
+        outline="yourself."
+        intro={`One simple membership, and personal training priced around your goal.`}
+        image="/images/gym-floor.jpg"
+      />
 
-      {/* Pricing Plans */}
-      <section className="py-20 bg-gradient-to-b from-black to-gray-900">
-        <div className="max-w-7xl mx-auto px-4">
-          <div className="text-center mb-16">
-            <h2 className="text-5xl font-black mb-6 bg-gradient-to-r from-red-500 to-orange-500 bg-clip-text text-transparent">
-              WARRIOR MEMBERSHIPS
-            </h2>
-            <p className="text-xl text-gray-300 max-w-2xl mx-auto">
-              Choose your path to greatness
+      <section className="mx-auto max-w-7xl px-5 py-20 md:py-28">
+        <div className="grid gap-5 lg:grid-cols-2">
+          <Reveal className="card flex h-full flex-col p-8 md:p-12">
+            <p className="eyebrow">Gym membership</p>
+            <p className="mt-8 flex items-baseline gap-3">
+              <span className="display text-8xl md:text-9xl">{fee}</span>
+              <span className="text-lg text-bone/50">/ month</span>
             </p>
-          </div>
-          {loading ? (
-            <div className="text-center">
-              <p className="text-gray-300 text-xl">Loading plans...</p>
-            </div>
-          ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-              {plans.map((plan) => (
-                <div
-                  key={plan._id}
-                  className={`group relative bg-gradient-to-br from-gray-900 to-gray-800 rounded-2xl border transition-all duration-300 transform hover:scale-105 p-8 ${
-                    isPopular(plan.name)
-                      ? 'border-red-500/50 bg-gradient-to-br from-red-900/20 to-orange-900/20 scale-105'
-                      : 'border-red-500/20 hover:border-red-500/50'
-                  }`}
-                >
-                  {isPopular(plan.name) && (
-                    <div className="absolute top-0 left-1/2 transform -translate-x-1/2 -translate-y-1/2">
-                      <span className="bg-gradient-to-r from-red-500 to-orange-500 text-white px-6 py-2 rounded-full text-sm font-bold shadow-lg">
-                        MOST POPULAR
-                      </span>
-                    </div>
-                  )}
+            <p className="mt-4 text-bone/60">Train on your own schedule with full access to the gym.</p>
+            <ul className="mt-8 space-y-4 border-t border-ink-line pt-8">
+              {membership.map((m) => (
+                <li key={m} className="flex items-center gap-3">
+                  <span className="grid h-6 w-6 place-items-center rounded-full bg-blood/15 text-xs text-blood-light">✓</span>
+                  {m}
+                </li>
+              ))}
+            </ul>
+            <Link href="/contact?interest=membership" className="btn-ghost mt-10 self-start">
+              Join the gym
+            </Link>
+          </Reveal>
 
-                  <div className="text-center">
-                    <h3 className="text-2xl font-bold mb-3 text-white">{plan.name}</h3>
-                    <div className="text-5xl font-black text-transparent bg-gradient-to-r from-red-500 to-orange-500 bg-clip-text mb-2">
-                      ₹{plan.price.toLocaleString()}
-                    </div>
-                    <p className="text-gray-400 mb-8 font-medium">{getDurationText(plan.durationInDays)}</p>
-                  </div>
-
-                  <div className="space-y-4 mb-8">
-                    {plan.benefits.length > 0 ? (
-                      plan.benefits.map((benefit, index) => (
-                        <div key={index} className="flex items-center">
-                          <FontAwesomeIcon icon={faCheck} className="text-red-500 mr-3 text-sm" />
-                          <span className="text-gray-300">{benefit}</span>
-                        </div>
-                      ))
-                    ) : (
-                      <>
-                        <div className="flex items-center">
-                          <FontAwesomeIcon icon={faCheck} className="text-red-500 mr-3 text-sm" />
-                          <span className="text-gray-300">Full gym access</span>
-                        </div>
-                        <div className="flex items-center">
-                          <FontAwesomeIcon icon={faCheck} className="text-red-500 mr-3 text-sm" />
-                          <span className="text-gray-300">Group fitness classes</span>
-                        </div>
-                        <div className="flex items-center">
-                          <FontAwesomeIcon icon={faCheck} className="text-red-500 mr-3 text-sm" />
-                          <span className="text-gray-300">Locker facilities</span>
-                        </div>
-                        <div className="flex items-center">
-                          <FontAwesomeIcon icon={faCheck} className="text-red-500 mr-3 text-sm" />
-                          <span className="text-gray-300">Expert guidance</span>
-                        </div>
-                        <div className="flex items-center">
-                          <FontAwesomeIcon icon={faCheck} className="text-red-500 mr-3 text-sm" />
-                          <span className="text-gray-300">Free consultation</span>
-                        </div>
-                      </>
-                    )}
-                  </div>
-
-                  <Link
-                    href="/signup"
-                    className={`group/btn flex items-center justify-center w-full py-4 rounded-full font-bold transition-all duration-300 transform hover:scale-105 ${
-                      isPopular(plan.name)
-                        ? 'bg-gradient-to-r from-red-500 to-orange-500 text-white hover:from-red-600 hover:to-orange-600 shadow-2xl'
-                        : 'bg-white/10 text-white hover:bg-gradient-to-r hover:from-red-500 hover:to-orange-500 border border-red-500/30 hover:border-transparent'
-                    }`}
-                  >
-                    Choose Plan
-                    <FontAwesomeIcon icon={faChevronRight} className="ml-2 group-hover/btn:translate-x-1 transition-transform text-sm" />
-                  </Link>
+          <Reveal delay={0.1} className="relative flex h-full flex-col overflow-hidden rounded-2xl bg-blood p-8 text-white md:p-12">
+            <span className="absolute right-6 top-6 rounded-full bg-ink px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-blood-light">
+              Our speciality
+            </span>
+            <p className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.25em] text-white/80">
+              <span className="block h-px w-8 bg-white/60" />
+              Personal training
+            </p>
+            <p className="display mt-8 text-7xl md:text-8xl">Custom</p>
+            <p className="mt-4 text-white/80">
+              One-on-one coaching with {site.owner} in bodybuilding and weightlifting. Your price depends on your plan.
+            </p>
+            <div className="mt-8 grid gap-4 border-t border-white/20 pt-8 sm:grid-cols-2">
+              {ptFactors.map((f) => (
+                <div key={f.title}>
+                  <p className="font-bold">{f.title}</p>
+                  <p className="mt-1 text-sm text-white/80">{f.text}</p>
                 </div>
               ))}
             </div>
-          )}
+            <Link href="/contact?interest=pt" className="btn mt-10 self-start bg-ink text-bone hover:bg-ink-3">
+              Get your quote
+            </Link>
+          </Reveal>
         </div>
       </section>
 
-      {/* Features */}
-      <section className="py-16 bg-gray-50">
-        <div className="max-w-7xl mx-auto px-4">
-          <h2 className="text-3xl font-bold text-center mb-12">What's Included</h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            <div className="text-center">
-              <div className="w-16 h-16 bg-primary-600 text-white rounded-full flex items-center justify-center mx-auto mb-4">
-                <FontAwesomeIcon icon={faDumbbell} className="text-2xl" />
-              </div>
-              <h3 className="text-xl font-bold mb-2">Modern Equipment</h3>
-              <p className="text-gray-600">State-of-the-art fitness equipment for all your workout needs</p>
-            </div>
-            <div className="text-center">
-              <div className="w-16 h-16 bg-primary-600 text-white rounded-full flex items-center justify-center mx-auto mb-4">
-                <FontAwesomeIcon icon={faDumbbell} className="text-2xl" />
-              </div>
-              <h3 className="text-xl font-bold mb-2">Expert Trainers</h3>
-              <p className="text-gray-600">Certified personal trainers to guide your fitness journey</p>
-            </div>
-            <div className="text-center">
-              <div className="w-16 h-16 bg-primary-600 text-white rounded-full flex items-center justify-center mx-auto mb-4">
-                <FontAwesomeIcon icon={faDumbbell} className="text-2xl" />
-              </div>
-              <h3 className="text-xl font-bold mb-2">Flexible Hours</h3>
-              <p className="text-gray-600">Extended operating hours to fit your busy schedule</p>
-            </div>
+      <section className="border-t border-ink-line bg-ink-2 py-24 md:py-32">
+        <div className="mx-auto grid max-w-7xl gap-12 px-5 lg:grid-cols-12">
+          <div className="lg:col-span-5">
+            <SectionTitle eyebrow="FAQ">
+              Good <span className="text-blood-light">questions.</span>
+            </SectionTitle>
+          </div>
+          <div className="lg:col-span-7">
+            {faqs.map((f, i) => (
+              <Reveal key={f.q} delay={i * 0.05}>
+                <details className="group border-b border-ink-line py-6 [&_summary::-webkit-details-marker]:hidden" open={i === 0}>
+                  <summary className="flex cursor-pointer list-none items-center justify-between gap-6 text-xl font-bold">
+                    {f.q}
+                    <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full border border-ink-line text-blood-light transition group-open:rotate-45">
+                      +
+                    </span>
+                  </summary>
+                  <p className="mt-4 max-w-2xl text-bone/65">{f.a}</p>
+                </details>
+              </Reveal>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* CTA */}
-      <section className="py-20 bg-gradient-to-r from-red-600 via-red-500 to-orange-500 relative overflow-hidden">
-        <div className="absolute inset-0 bg-black/20"></div>
-        <div className="relative z-10 max-w-7xl mx-auto px-4 text-center">
-          <h2 className="text-6xl font-black mb-6 text-white leading-tight">
-            READY TO START YOUR
-            <span className="block">FITNESS JOURNEY?</span>
-          </h2>
-          <p className="text-2xl mb-12 text-white/90 max-w-3xl mx-auto font-light">
-            Join thousands of satisfied warriors at FitZone Gym
-          </p>
-          <div className="flex flex-col sm:flex-row gap-6 justify-center items-center">
-            <Link href="/signup" className="group bg-white text-red-600 px-12 py-5 rounded-full font-black text-xl hover:bg-gray-100 transition-all duration-300 transform hover:scale-110 shadow-2xl flex items-center">
-              SIGN UP NOW
-              <FontAwesomeIcon icon={faChevronRight} className="ml-3 group-hover:translate-x-2 transition-transform text-sm" />
-            </Link>
-            <Link href="/contact" className="group border-3 border-white text-white px-12 py-5 rounded-full font-black text-xl hover:bg-white hover:text-red-600 transition-all duration-300 transform hover:scale-110 flex items-center">
-              CONTACT US
-              <FontAwesomeIcon icon={faChevronRight} className="ml-3 group-hover:translate-x-2 transition-transform text-sm" />
-            </Link>
-          </div>
-        </div>
-      </section>
+      <CtaBand />
     </Layout>
   );
 }

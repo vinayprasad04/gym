@@ -1,0 +1,85 @@
+# CLAUDE.md
+
+Guidance for Claude Code when working in this repository.
+
+## Project
+
+Muscle Build Unisex Gym (Krishan Vihar, Delhi; owner and coach Sahil): a public marketing site plus an older, partly broken membership management system. It uses Next.js 13.5 (App Router), React 18, TypeScript (strict), Tailwind, and MongoDB through Mongoose. Prices are in ₹ and phone validation assumes Indian mobile numbers (`/^[6-9]\d{9}$/`).
+
+## Commands
+
+```bash
+npm run dev          # dev server on http://localhost:3000
+npm run build        # production build (also the closest thing to a type check)
+npm run lint         # next lint
+npm run seed         # scripts/seed.ts: wipes Users + Plans, seeds plans (legacy user shape, see below)
+npm run seed-users   # scripts/seed-users.ts: wipes Users, seeds phone-based users (admin 9999999999 / admin123)
+npm run cron-run     # scripts/cron.ts: one-off expiry reminder run
+npx tsx scripts/seed-simple.ts   # like seed-users, but loads .env.local itself via dotenv
+```
+
+There is no test suite. Scripts run through `tsx`. `seed.ts` and `seed-users.ts` do not load `.env.local` themselves, so `MONGODB_URI` must already be in the environment. `seed-simple.ts` loads it.
+
+## Environment
+
+Copy `env.example` to `.env.local`. These variables are required at import time, so the app throws immediately without them:
+- `MONGODB_URI` (in `lib/mongodb.ts`)
+- `JWT_SECRET` (in `lib/auth-utils.ts`)
+
+Also used: `NEXTAUTH_SECRET`, `NEXTAUTH_URL`, `SITE_URL` (links in emails), `SMTP_*` and `TELEGRAM_BOT_TOKEN` / `TELEGRAM_ADMIN_CHAT_ID`. Email and Telegram are optional and become no-ops when they are not configured. `.env` and `.env*.local` are gitignored. Never commit secrets.
+
+## Layout
+
+- `app/`: App Router pages and `app/api/**/route.ts` handlers. Path alias `@/*` maps to the repo root.
+- `lib/`: `mongodb.ts` (cached global connection; call `await connectDB()` in every handler), `models/` (User, Plan, Invoice, Alert), `auth.ts` (NextAuth config), `auth-utils.ts` (custom JWT helpers), `middleware.ts` (NextAuth token guards; not Next.js middleware, and nothing imports it), `email.ts`, `telegram.ts`, `utils.ts` (formatting, `generateInvoiceId`, validators).
+- `components/`: public-site components (see Public website below). `Navbar` and `PlanCard` are the older NextAuth-based components.
+- `scripts/`: seeds and the cron runner.
+- `types/next-auth.d.ts`: adds `id` and `role` to the session user.
+- Models are registered as `mongoose.models.X || mongoose.model(...)` so they survive hot reload. Keep that pattern.
+
+## Public website
+
+- Pages: `/` (`components/HomeHero.tsx`), `/training`, `/pricing`, `/about`, `/contact`, `/terms`. All wrap `components/Layout` (Header + Footer).
+- **All gym details live in `lib/site.ts`**: name, address, phone (also used for WhatsApp), hours, monthly fee, map embed, and the `programs` array of personal-training categories. The Training page, home cards, footer and contact-form options all read from it. Empty fields are hidden on purpose; don't invent values.
+- Theme: dark `ink` background, `bone` text, `blood` red accent (`tailwind.config.js`). Use `blood` (DEFAULT) for filled surfaces with white text, and `blood-light` for red text on dark backgrounds (contrast). Fonts: Anton (`font-display`, `.display`) and Inter, via CSS variables set in `app/layout.tsx`.
+- Shared UI: `components/Blocks.tsx` (`PageHero`, `Marquee`, `SectionTitle`, `CtaBand`) and the `.btn-blood`, `.btn-ghost`, `.card`, `.field` and `.eyebrow` classes in `app/globals.css`.
+- Motion uses framer-motion. `Reveal` fades content in on scroll, and `variant="image"` gives photos a wipe reveal. `HomeHero` and `PageHero` add parallax and headline animation. Every animation checks `useReducedMotion`. Keep that.
+- Logo: `components/Emblem.tsx` (a red badge with a man and a woman lifting). The same artwork is in `app/icon.svg` (favicon) and `public/brand/` (exports). Change them together.
+- Contact form: `components/ContactForm.tsx` → `POST /api/contact`. It validates, uses a honeypot field (`company`), saves an `Enquiry` (`lib/models/Enquiry.ts`), and emails `CONTACT_TO` or `SMTP_USER`. It succeeds if either the save or the email works.
+- Photos in `public/images/` are Unsplash stock placeholders until real gym photos arrive. Don't use them to claim they show the actual gym or Sahil.
+
+## Two auth systems: read this first
+
+The codebase is partway through a migration, and two incompatible stacks exist side by side.
+
+**1. Current: phone + custom JWT** (`lib/auth-utils.ts`)
+- `POST /api/users/login` with `{phone, password}` sets an httpOnly `auth-token` cookie (7 days). `DELETE` on the same route logs out.
+- `authenticateRequest(req)` / `requireAdmin(req)` read a Bearer header or the cookie.
+- Used by `/api/users/*` (register, login, list, `[id]`, stats) and the pages `/login`, `/signup`, `/auth/phone-login`, `/dashboard`, `/admin/users`.
+- The User model now holds membership state directly: `planType` (`1month|3month|6month|1year`), `startDate`, `endDate` (computed in a pre-save hook), `isPaid`, `role`. Passwords are hashed in a pre-save hook. Set the plain `password` field and let the hook hash it; use `user.comparePassword()`.
+
+**2. Legacy: NextAuth credentials (email) + Plan/Invoice flow** (`lib/auth.ts`)
+- Used by `/api/auth/*`, `/api/admin/*`, `/api/invoices/*`, `/api/user/profile`, and the pages `/auth/login`, `/auth/register`, `/admin`, `/checkout/[planId]`, `/pay/confirm`, `components/Navbar`, and `components/PlanCard`.
+- This flow is **broken against the current User model**. `lib/auth.ts` compares against `user.passwordHash`, and `/api/auth/register` and `scripts/seed.ts` write `passwordHash` without `password` or `planType`. The model has no `passwordHash` field and requires `password` and `planType`.
+- Membership expiry in this flow lives on `Invoice.expiresAt`. The cron job (`/api/cron/run` and `scripts/cron.ts`, which duplicate the same logic) only looks at paid Invoices. It never reads `User.endDate`.
+
+When changing auth or membership logic, confirm which stack the surrounding code belongs to. Prefer the phone/JWT + `User` fields approach for new work unless told otherwise, and don't mix `getServerSession` with `auth-token` in the same feature.
+
+## Known issues (don't "discover" these as regressions)
+
+- `lib/auth.ts` sets `pages.signUp`, which is not a NextAuth option.
+- `app/dashboard/page.tsx` imports and renders `app/admin/users/page.tsx`. `/admin/users` redirects to `/admin/login`, which does not exist.
+- The public header no longer links to any login page. The member and auth pages still use the old FitZone branding and blue `primary` colors.
+- The README describes the legacy email/NextAuth flow and its demo accounts (`admin@gym.local`).
+- `create-admin.js` (untracked, repo root) hardcodes a MongoDB Atlas connection string with credentials. Don't commit it. It should read `MONGODB_URI` from the environment instead.
+
+## Frontend conventions
+
+- Interactive pages are `'use client'` and fetch data in `useEffect`. New-flow pages use `fetch`, legacy pages use `axios`.
+- Icons come from FontAwesome (`@fortawesome/react-fontawesome` + `free-solid-svg-icons`). Import each icon by name; a missing import breaks the build.
+- Public pages use a dark theme (`bg-black text-white`) through `components/Layout`. The Tailwind config defines `primary` and `secondary` color scales.
+- `app/training/interactive/page.tsx` has an SVG muscle diagram with scroll-synced selection, built with `framer-motion` and `react-intersection-observer`.
+
+## Git
+
+Commit only when asked. Recent commits end with a `Co-Authored-By` attribution line.

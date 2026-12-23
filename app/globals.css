@@ -2,190 +2,86 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Custom animations for the gym homepage */
-@keyframes fade-in-up {
-  from {
-    opacity: 0;
-    transform: translateY(30px);
+@layer base {
+  html {
+    scroll-behavior: smooth;
   }
-  to {
-    opacity: 1;
-    transform: translateY(0);
+  body {
+    @apply bg-ink text-bone antialiased;
   }
-}
-
-@keyframes float {
-  0%, 100% {
-    transform: translateY(0px);
-  }
-  50% {
-    transform: translateY(-10px);
+  ::selection {
+    @apply bg-blood text-white;
   }
 }
 
-@keyframes glow {
-  0%, 100% {
-    box-shadow: 0 0 20px rgba(239, 68, 68, 0.5);
+@layer components {
+  /* Big condensed headline type */
+  .display {
+    @apply font-display uppercase leading-[0.9] tracking-tight;
   }
-  50% {
-    box-shadow: 0 0 40px rgba(239, 68, 68, 0.8), 0 0 60px rgba(239, 68, 68, 0.4);
+
+  /* Outlined headline text */
+  .text-outline {
+    -webkit-text-fill-color: transparent;
+    -webkit-text-stroke: 1.5px currentColor;
+  }
+
+  .eyebrow {
+    @apply inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.25em] text-blood-light;
+  }
+  .eyebrow::before {
+    content: '';
+    @apply block h-px w-8 bg-blood;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-7 py-3.5 text-sm font-bold uppercase tracking-wider transition duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-blood-light focus-visible:ring-offset-2 focus-visible:ring-offset-ink;
+  }
+  .btn-blood {
+    @apply btn bg-blood text-white hover:bg-white hover:text-ink;
+  }
+  .btn-ghost {
+    @apply btn border border-bone/30 text-bone hover:border-blood-light hover:text-blood-light;
+  }
+
+  .card {
+    @apply rounded-2xl border border-ink-line bg-ink-2;
+  }
+
+  .field {
+    @apply w-full rounded-xl border border-ink-line bg-ink px-4 py-3.5 text-bone placeholder:text-bone/40 transition focus:border-blood-light focus:outline-none focus:ring-1 focus:ring-blood-light;
   }
 }
 
-@keyframes text-shimmer {
-  0% {
-    background-position: -200% center;
-  }
-  100% {
-    background-position: 200% center;
-  }
-}
-
-.animate-fade-in-up {
-  animation: fade-in-up 1s ease-out;
-}
-
-.animate-float {
-  animation: float 3s ease-in-out infinite;
-}
-
-.animate-glow {
-  animation: glow 2s ease-in-out infinite alternate;
-}
-
-.animate-text-shimmer {
-  background: linear-gradient(90deg, #ef4444, #ffffff, #f97316, #ffffff, #ef4444);
-  background-size: 200% auto;
-  background-clip: text;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  animation: text-shimmer 3s linear infinite;
-}
-
-/* Hover effects */
-.hover-lift {
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
-}
-
-.hover-lift:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
-}
-
-/* Glass morphism effects */
-.glass {
-  background: rgba(255, 255, 255, 0.1);
-  backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-}
-
-/* Custom gradient backgrounds */
-.bg-fire-gradient {
-  background: linear-gradient(135deg, #ef4444 0%, #f97316 50%, #eab308 100%);
-}
-
-.bg-dark-gradient {
-  background: linear-gradient(135deg, #000000 0%, #1a1a1a 50%, #2d1b1b 100%);
-}
-
-/* Text effects */
-.text-fire {
-  background: linear-gradient(45deg, #ef4444, #f97316);
-  background-clip: text;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-/* Button effects */
-.btn-fire {
-  background: linear-gradient(45deg, #ef4444, #f97316);
-  position: relative;
-  overflow: hidden;
-}
-
-.btn-fire::before {
+/* Film-grain overlay for photos */
+.grain::after {
   content: '';
   position: absolute;
-  top: 0;
-  left: -100%;
-  width: 100%;
-  height: 100%;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
-  transition: left 0.5s;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.12;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
-.btn-fire:hover::before {
-  left: 100%;
-}
-
-/* Scroll animations */
-@keyframes slideInLeft {
-  from {
-    opacity: 0;
-    transform: translateX(-50px);
-  }
-  to {
-    opacity: 1;
-    transform: translateX(0);
-  }
-}
-
-@keyframes slideInRight {
-  from {
-    opacity: 0;
-    transform: translateX(50px);
-  }
-  to {
-    opacity: 1;
-    transform: translateX(0);
-  }
-}
-
-.animate-slide-in-left {
-  animation: slideInLeft 0.8s ease-out;
-}
-
-.animate-slide-in-right {
-  animation: slideInRight 0.8s ease-out;
-}
-
-/* Custom scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
 }
-
 ::-webkit-scrollbar-track {
-  background: #000000;
+  background: #0b0b0c;
 }
-
 ::-webkit-scrollbar-thumb {
-  background: linear-gradient(45deg, #ef4444, #f97316);
+  background: #2a2a2e;
   border-radius: 4px;
 }
-
 ::-webkit-scrollbar-thumb:hover {
-  background: linear-gradient(45deg, #dc2626, #ea580c);
+  background: #b5121b;
 }
 
-/* Mobile responsiveness */
-@media (max-width: 768px) {
-  .animate-fade-in-up {
-    animation-delay: 0.2s;
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
-}
-
-/* Pulse effect for important elements */
-.pulse-fire {
-  animation: pulse-fire 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
-}
-
-@keyframes pulse-fire {
-  0%, 100% {
-    opacity: 1;
-    box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7);
-  }
-  50% {
-    opacity: 0.8;
-    box-shadow: 0 0 0 10px rgba(239, 68, 68, 0);
+  .animate-marquee {
+    animation: none;
   }
 }

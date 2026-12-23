@@ -2,17 +2,11 @@ import { ReactNode } from 'react';
 import Header from './Header';
 import Footer from './Footer';
 
-interface LayoutProps {
-  children: ReactNode;
-}
-
-export default function Layout({ children }: LayoutProps) {
+export default function Layout({ children }: { children: ReactNode }) {
   return (
-    <div className="min-h-screen bg-black text-white">
+    <div className="min-h-screen overflow-x-clip bg-ink text-bone">
       <Header />
-      <main className="pt-16">
-        {children}
-      </main>
+      <main>{children}</main>
       <Footer />
     </div>
   );

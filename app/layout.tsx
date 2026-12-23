@@ -1,25 +1,21 @@
 import './globals.css';
-import { Inter } from 'next/font/google';
+import { Anton, Inter } from 'next/font/google';
 import { Providers } from './providers';
+import { site } from '@/lib/site';
 
-const inter = Inter({ subsets: ['latin'] });
+const display = Anton({ weight: '400', subsets: ['latin'], variable: '--font-display' });
+const body = Inter({ subsets: ['latin'], variable: '--font-body' });
 
 export const metadata = {
-  title: 'FitZone Gym - Your Fitness Journey Starts Here',
-  description: 'Professional gym with modern equipment and expert trainers',
+  title: `${site.name} | Personal Training in ${site.locality}, ${site.city}`,
+  description: `${site.name} in ${site.locality}, ${site.city}. Personal training in bodybuilding and weightlifting with head coach ${site.owner}. Membership from ₹${site.monthlyFee}/month.`,
 };
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
-      <body className={inter.className}>
-        <Providers>
-          {children}
-        </Providers>
+    <html lang="en" className={`${display.variable} ${body.variable}`}>
+      <body className="font-sans">
+        <Providers>{children}</Providers>
       </body>
     </html>
   );

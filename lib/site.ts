@@ -122,6 +122,41 @@ export const programs: Program[] = [
   },
 ];
 
+export type Facility = { title: string; text: string };
+
+// What the gym has on the floor. Shown on the About page ("Inside the gym")
+// and as a short list on the home page. List only what the gym really has.
+export const facilities: Facility[] = [
+  {
+    title: 'State-of-the-Art Equipment',
+    text: 'Modern machines and free weights, so you can train every muscle group properly.',
+  },
+  {
+    title: 'Powerlifting Equipment',
+    text: 'The kit you need to squat, bench press and deadlift heavy.',
+  },
+  {
+    title: 'Olympic Lifting Platforms',
+    text: 'Dedicated platforms for cleans, snatches and heavy pulls.',
+  },
+  {
+    title: 'Deadlift & Olympic Bars',
+    text: 'The right barbell for the lift, from heavy deadlifts to Olympic lifting.',
+  },
+  {
+    title: 'Personal Training Area',
+    text: `Space set aside for one-on-one sessions with ${site.owner}.`,
+  },
+  {
+    title: 'Cardio Area',
+    text: 'Warm up, build stamina or burn fat alongside your weight training.',
+  },
+  {
+    title: 'Stretching Area',
+    text: 'Room to warm up, stretch and cool down before and after you lift.',
+  },
+];
+
 export type Achievement = {
   name: string; // the member who won
   title: string; // e.g. 'Gold, 75 kg Men's Physique'

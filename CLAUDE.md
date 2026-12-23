@@ -43,6 +43,7 @@ Also used: `NEXTAUTH_SECRET`, `NEXTAUTH_URL`, `SITE_URL` (links in emails), `SMT
 
 - Pages: `/` (`components/HomeHero.tsx`), `/training`, `/achievements`, `/pricing`, `/about`, `/contact`, `/terms`. All wrap `components/Layout` (Header + Footer).
 - **All gym details live in `lib/site.ts`**: name, address, phone (also used for WhatsApp), hours, monthly fee, map embed, and the `programs` array of personal-training categories. The Training page, home cards, footer and contact-form options all read from it. Empty fields are hidden on purpose; don't invent values.
+- Facilities: the `facilities` array in `lib/site.ts` drives "Inside the gym" on `/about#facilities` and the chip list on the home page. List only what the gym really has.
 - Achievements: `site.yearsRunning` and the `achievements` array in `lib/site.ts` drive `/achievements`. The Wall of Fame section renders only when the array has entries. Add real, confirmed results only; never invent winners, medals or counts.
 - Theme: dark `ink` background, `bone` text, `blood` red accent (`tailwind.config.js`). Use `blood` (DEFAULT) for filled surfaces with white text, and `blood-light` for red text on dark backgrounds (contrast). Fonts: Anton (`font-display`, `.display`) and Inter, via CSS variables set in `app/layout.tsx`.
 - Shared UI: `components/Blocks.tsx` (`PageHero`, `Marquee`, `SectionTitle`, `CtaBand`) and the `.btn-blood`, `.btn-ghost`, `.card`, `.field` and `.eyebrow` classes in `app/globals.css`.

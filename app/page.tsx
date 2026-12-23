@@ -4,7 +4,7 @@ import Layout from '@/components/Layout';
 import HomeHero from '@/components/HomeHero';
 import Reveal from '@/components/Reveal';
 import { CtaBand, Marquee, SectionTitle } from '@/components/Blocks';
-import { programs, site } from '@/lib/site';
+import { facilities, programs, site } from '@/lib/site';
 
 const reasons = [
   {
@@ -68,6 +68,31 @@ export default function HomePage() {
             </ol>
           </div>
         </div>
+
+        {facilities.length > 0 && (
+          <Reveal className="mt-16 border-t border-ink-line pt-10">
+            <div className="flex flex-wrap items-center justify-between gap-4">
+              <p className="eyebrow">Inside the gym</p>
+              <Link
+                href="/about#facilities"
+                className="group text-sm font-semibold uppercase tracking-wider text-bone transition-colors hover:text-blood-light"
+              >
+                See the facilities <span className="inline-block transition-transform group-hover:translate-x-1">→</span>
+              </Link>
+            </div>
+            <ul className="mt-6 flex flex-wrap gap-3">
+              {facilities.map((f) => (
+                <li
+                  key={f.title}
+                  className="flex items-center gap-3 rounded-full border border-ink-line bg-ink-2 px-5 py-2.5 text-sm font-semibold md:text-base"
+                >
+                  <span className="h-2 w-2 shrink-0 rounded-full bg-blood" />
+                  {f.title}
+                </li>
+              ))}
+            </ul>
+          </Reveal>
+        )}
       </section>
 
       {/* Programs */}

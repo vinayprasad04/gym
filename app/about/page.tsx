@@ -3,7 +3,7 @@ import Layout from '@/components/Layout';
 import Reveal from '@/components/Reveal';
 import { Emblem } from '@/components/Emblem';
 import { CtaBand, Marquee, PageHero, SectionTitle } from '@/components/Blocks';
-import { site } from '@/lib/site';
+import { facilities, site } from '@/lib/site';
 
 export const metadata = {
   title: `About | ${site.name}`,
@@ -87,6 +87,41 @@ export default function AboutPage() {
           </Reveal>
         </div>
       </section>
+
+      {/* Facilities */}
+      {facilities.length > 0 && (
+        <section id="facilities" className="scroll-mt-24 border-t border-ink-line py-24 md:py-32">
+          <div className="mx-auto max-w-7xl px-5">
+            <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+              <SectionTitle eyebrow="Inside the gym">
+                Built to <span className="text-blood-light">lift.</span>
+              </SectionTitle>
+              <Reveal>
+                <p className="max-w-sm text-bone/60">
+                  Everything on the floor is there for one reason: to help you build muscle and get strong.
+                </p>
+              </Reveal>
+            </div>
+            <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+              {facilities.map((f, i) => (
+                <Reveal
+                  key={f.title}
+                  delay={(i % 4) * 0.06}
+                  className={`card group h-full p-8 transition-colors hover:border-blood/60 ${
+                    i === 0 ? 'bg-blood text-white sm:col-span-2' : ''
+                  }`}
+                >
+                  <span className={`display text-4xl ${i === 0 ? 'text-white/40' : 'text-bone/20'}`}>
+                    {String(i + 1).padStart(2, '0')}
+                  </span>
+                  <h3 className={`display mt-5 ${i === 0 ? 'text-4xl md:text-5xl' : 'text-3xl'}`}>{f.title}</h3>
+                  <p className={`mt-3 ${i === 0 ? 'max-w-md text-white/80' : 'text-bone/60'}`}>{f.text}</p>
+                </Reveal>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* Values */}
       <section className="border-t border-ink-line bg-ink-2 py-24 md:py-32">

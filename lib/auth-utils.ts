@@ -3,10 +3,13 @@ import { NextRequest, NextResponse } from 'next/server';
 import { connectDB } from './mongodb';
 import User, { IUser } from './models/User';
 
-const JWT_SECRET = process.env.JWT_SECRET!;
-
-if (!JWT_SECRET) {
-  throw new Error('Please define the JWT_SECRET environment variable');
+// Read lazily so importing this module never throws during a build.
+function getJwtSecret(): string {
+  const secret = process.env.JWT_SECRET;
+  if (!secret) {
+    throw new Error('Please define the JWT_SECRET environment variable');
+  }
+  return secret;
 }
 
 export interface JWTPayload {
@@ -25,7 +28,7 @@ export function generateToken(user: IUser): string {
     role: user.role,
   };
 
-  return jwt.sign(payload, JWT_SECRET, {
+  return jwt.sign(payload, getJwtSecret(), {
     expiresIn: '7d', // Token expires in 7 days
   });
 }
@@ -33,7 +36,7 @@ export function generateToken(user: IUser): string {
 // Verify JWT token
 export function verifyToken(token: string): JWTPayload | null {
   try {
-    return jwt.verify(token, JWT_SECRET) as JWTPayload;
+    return jwt.verify(token, getJwtSecret()) as JWTPayload;
   } catch (error) {
     return null;
   }

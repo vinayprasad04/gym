@@ -6,6 +6,9 @@ import { sendEmail, getReminderEmailTemplate } from '@/lib/email';
 import { sendTelegramMessage, getExpiryTelegramMessage } from '@/lib/telegram';
 import dayjs from 'dayjs';
 
+// Run on every request; never pre-render this route at build time.
+export const dynamic = 'force-dynamic';
+
 export async function GET() {
   try {
     await connectDB();

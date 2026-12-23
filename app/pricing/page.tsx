@@ -59,8 +59,8 @@ export default function PricingPage() {
         <div className="grid gap-5 lg:grid-cols-2">
           <Reveal className="card flex h-full flex-col p-8 md:p-12">
             <p className="eyebrow">Gym membership</p>
-            <p className="mt-8 flex items-baseline gap-3">
-              <span className="display text-8xl md:text-9xl">{fee}</span>
+            <p className="mt-8 flex flex-wrap items-baseline gap-x-3 gap-y-1">
+              <span className="display text-7xl sm:text-8xl md:text-9xl">{fee}</span>
               <span className="text-lg text-bone/50">/ month</span>
             </p>
             <p className="mt-4 text-bone/60">Train on your own schedule with full access to the gym.</p>
@@ -78,14 +78,14 @@ export default function PricingPage() {
           </Reveal>
 
           <Reveal delay={0.1} className="relative flex h-full flex-col overflow-hidden rounded-2xl bg-blood p-8 text-white md:p-12">
-            <span className="absolute right-6 top-6 rounded-full bg-ink px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-blood-light">
+            <span className="mb-5 self-start rounded-full bg-ink px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-blood-light sm:absolute sm:right-6 sm:top-6 sm:mb-0">
               Our speciality
             </span>
             <p className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.25em] text-white/80">
               <span className="block h-px w-8 bg-white/60" />
               Personal training
             </p>
-            <p className="display mt-8 text-7xl md:text-8xl">Custom</p>
+            <p className="display mt-8 text-6xl sm:text-7xl md:text-8xl">Custom</p>
             <p className="mt-4 text-white/80">
               One-on-one coaching with {site.owner} in bodybuilding and weightlifting. Your price depends on your plan.
             </p>

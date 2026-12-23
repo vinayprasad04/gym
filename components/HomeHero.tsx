@@ -61,14 +61,14 @@ export default function HomeHero() {
         };
 
   return (
-    <section ref={ref} className="grain relative flex min-h-[100svh] items-end overflow-hidden pb-16 pt-28 md:items-center md:pb-0">
+    <section ref={ref} className="grain relative flex min-h-[86svh] items-end overflow-hidden pb-8 pt-24 md:min-h-[100svh] md:items-center md:pb-0 md:pt-28">
       {/* Background photo: zooms out on load, drifts slowly, and parallaxes on scroll */}
       <motion.div className="absolute inset-0" style={reduce ? undefined : { y: imageY }}>
         {/* One-time intro: zoom out and fade in */}
         <motion.div
           className="absolute inset-0"
           initial={reduce ? false : { scale: 1.35, opacity: 0 }}
-          animate={{ scale: 1.05, opacity: 0.7 }}
+          animate={{ scale: 1.05, opacity: 1 }}
           transition={{ scale: { duration: 2.6, ease }, opacity: { duration: 1.6, ease: 'easeOut' } }}
         >
           {/* Endless slow drift (Ken Burns) */}
@@ -83,12 +83,12 @@ export default function HomeHero() {
               fill
               priority
               sizes="100vw"
-              className="object-cover object-[70%_center]"
+              className="object-cover object-[64%_30%] opacity-95 md:object-[70%_center] md:opacity-70"
             />
           </motion.div>
         </motion.div>
       </motion.div>
-      <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/50 to-transparent md:bg-gradient-to-r md:from-ink md:via-ink/70 md:to-transparent" />
+      <div className="absolute inset-0 bg-gradient-to-t from-ink from-35% via-ink/60 via-60% to-ink/0 md:bg-gradient-to-r md:from-ink md:from-0% md:via-ink/70 md:via-50% md:to-transparent" />
 
       {/* Red light sweep across the scene on load */}
       {!reduce && (
@@ -103,7 +103,7 @@ export default function HomeHero() {
 
       <motion.div className="relative mx-auto w-full max-w-7xl px-5" style={reduce ? undefined : { y: textY, opacity: textOpacity }}>
         <motion.p className="eyebrow" {...fade(0.1)}>
-          Unisex Gym · {site.locality}, {site.city}
+          Unisex Gym · {site.locality}<span className="hidden sm:inline">, {site.city}</span>
         </motion.p>
         <h1 className="display mt-6 text-[19vw] sm:text-8xl md:text-[10rem] lg:text-[11.5rem]">
           <Line delay={0.25}>Build</Line>
@@ -128,22 +128,22 @@ export default function HomeHero() {
         </motion.div>
 
         <motion.div
-          className="mt-14 hidden max-w-2xl grid-cols-3 divide-x divide-ink-line border-y border-ink-line md:grid"
+          className="mt-8 grid max-w-2xl grid-cols-3 divide-x divide-ink-line border-y border-ink-line md:mt-14"
           {...fade(1.25)}
         >
-          <div className="px-5 py-5 pl-0">
-            <p className="display text-3xl text-bone">
+          <div className="py-4 pr-3 md:px-5 md:py-5 md:pl-0">
+            <p className="display text-2xl text-bone md:text-3xl">
               <CountUp to={site.monthlyFee} prefix="₹" delay={1.4} />
             </p>
-            <p className="mt-1 text-xs uppercase tracking-widest text-bone/50">per month</p>
+            <p className="mt-1 text-[10px] uppercase tracking-wider text-bone/50 md:text-xs md:tracking-widest">per month</p>
           </div>
-          <div className="px-5 py-5">
-            <p className="display text-3xl text-bone">1-on-1</p>
-            <p className="mt-1 text-xs uppercase tracking-widest text-bone/50">personal training</p>
+          <div className="px-3 py-4 md:px-5 md:py-5">
+            <p className="display text-2xl text-bone md:text-3xl">1-on-1</p>
+            <p className="mt-1 text-[10px] uppercase tracking-wider text-bone/50 md:text-xs md:tracking-widest">personal training</p>
           </div>
-          <div className="px-5 py-5">
-            <p className="display text-3xl text-bone">Men & women</p>
-            <p className="mt-1 text-xs uppercase tracking-widest text-bone/50">all welcome</p>
+          <div className="px-3 py-4 md:px-5 md:py-5">
+            <p className="display text-2xl text-bone md:text-3xl">Unisex</p>
+            <p className="mt-1 text-[10px] uppercase tracking-wider text-bone/50 md:text-xs md:tracking-widest">men & women</p>
           </div>
         </motion.div>
       </motion.div>

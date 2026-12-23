@@ -24,22 +24,29 @@ export default function Reveal({
   const reduce = useReducedMotion();
 
   if (variant === 'image') {
+    // The outer box is what the viewport observer watches. The clip-path lives on an
+    // inner layer: observing an element that is itself clipped to nothing makes
+    // mobile Chrome report it as never visible, so the reveal would never start.
     return (
       <motion.div
         className={className}
-        initial={reduce ? false : { clipPath: 'inset(100% 0% 0% 0%)' }}
-        whileInView={{ clipPath: 'inset(0% 0% 0% 0%)' }}
-        viewport={{ once: true, margin: '-80px' }}
-        transition={{ duration: 1.1, ease, delay }}
+        initial={reduce ? false : 'hidden'}
+        whileInView="shown"
+        viewport={{ once: true, amount: 0.15 }}
       >
         <motion.div
           className="absolute inset-0"
-          initial={reduce ? false : { scale: 1.25 }}
-          whileInView={{ scale: 1 }}
-          viewport={{ once: true, margin: '-80px' }}
-          transition={{ duration: 1.6, ease, delay }}
+          variants={{
+            hidden: { clipPath: 'inset(100% 0% 0% 0%)' },
+            shown: { clipPath: 'inset(0% 0% 0% 0%)', transition: { duration: 1.1, ease, delay } },
+          }}
         >
-          {children}
+          <motion.div
+            className="absolute inset-0"
+            variants={{ hidden: { scale: 1.25 }, shown: { scale: 1, transition: { duration: 1.6, ease, delay } } }}
+          >
+            {children}
+          </motion.div>
         </motion.div>
       </motion.div>
     );

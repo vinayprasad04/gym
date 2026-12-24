@@ -2,9 +2,15 @@ import { NextRequest, NextResponse } from 'next/server';
 import { connectDB } from '@/lib/mongodb';
 import User from '@/lib/models/User';
 import { generateToken, createAuthResponse, formatUserData } from '@/lib/auth-utils';
+import { clientIp, rateLimit } from '@/lib/rate-limit';
 
 export async function POST(req: NextRequest) {
   try {
+    // Slow down password guessing: 10 attempts per IP per 15 minutes.
+    if (!rateLimit(`login:${clientIp(req)}`, 10, 15 * 60 * 1000)) {
+      return NextResponse.json({ error: 'Too many login attempts. Please try again later.' }, { status: 429 });
+    }
+
     const body = await req.json();
     const { phone, password } = body;
 

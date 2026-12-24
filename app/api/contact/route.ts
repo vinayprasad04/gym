@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { validateEmail, validatePhone } from '@/lib/utils';
+import { clientIp, rateLimit } from '@/lib/rate-limit';
 import { programs, site } from '@/lib/site';
 
 const interestLabels: Record<string, string> = {
@@ -17,6 +18,14 @@ function escapeHtml(s: string) {
 const clean = (v: unknown, max: number) => (typeof v === 'string' ? v.trim().slice(0, max) : '');
 
 export async function POST(req: NextRequest) {
+  // Rate limit: 5 messages per IP per 10 minutes.
+  if (!rateLimit(`contact:${clientIp(req)}`, 5, 10 * 60 * 1000)) {
+    return NextResponse.json(
+      { error: 'Too many messages in a short time. Please try again later, or call or WhatsApp us.' },
+      { status: 429 }
+    );
+  }
+
   let body: Record<string, unknown>;
   try {
     body = await req.json();
@@ -26,6 +35,13 @@ export async function POST(req: NextRequest) {
 
   // Honeypot: real visitors never see or fill this field.
   if (clean(body.company, 100)) {
+    return NextResponse.json({ message: 'Thanks! We will be in touch soon.' });
+  }
+
+  // Speed trap: the form reports how long it was open. Humans need a few
+  // seconds; bots that post instantly (or skip the form) get a fake success.
+  const elapsedMs = Number(body.elapsedMs);
+  if (!Number.isFinite(elapsedMs) || elapsedMs < 3000) {
     return NextResponse.json({ message: 'Thanks! We will be in touch soon.' });
   }
 

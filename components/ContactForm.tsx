@@ -1,6 +1,6 @@
 'use client';
 
-import { FormEvent, useEffect, useState } from 'react';
+import { FormEvent, useEffect, useRef, useState } from 'react';
 import { programs, site, whatsappLink } from '@/lib/site';
 
 type Status = 'idle' | 'sending' | 'sent' | 'error';
@@ -12,6 +12,8 @@ export default function ContactForm() {
   const [error, setError] = useState('');
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
   const [interest, setInterest] = useState('');
+  // When the form was opened; the API uses it to catch bots that post instantly.
+  const openedAtRef = useRef(Date.now());
 
   // Preselect the interest when arriving from a "Enquire about…" button.
   useEffect(() => {
@@ -26,6 +28,7 @@ export default function ContactForm() {
     new FormData(form).forEach((v, k) => {
       data[k] = String(v);
     });
+    data.elapsedMs = String(Date.now() - openedAtRef.current);
     setStatus('sending');
     setError('');
     setFieldErrors({});

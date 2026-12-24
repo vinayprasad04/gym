@@ -23,6 +23,7 @@ const sections = [
       `Membership is charged monthly at ₹${site.monthlyFee.toLocaleString('en-IN')} and is for the member's personal use only.`,
       'Fees are paid in advance for the coming month.',
       'Personal training fees are agreed with the coach before starting.',
+      'All fees, once paid, are non-refundable and non-transferable. Missed days are not carried over, and the membership period is not extended for any reason.',
     ],
   },
   {

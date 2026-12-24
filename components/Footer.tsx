@@ -2,7 +2,8 @@ import Link from 'next/link';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faLocationDot, faPhone, faEnvelope, faClock } from '@fortawesome/free-solid-svg-icons';
 import Logo from './Logo';
-import { site, formatPhone, programs } from '@/lib/site';
+import SocialLinks from './SocialLinks';
+import { credit, site, formatPhone, openedOn, programs } from '@/lib/site';
 
 export default function Footer() {
   return (
@@ -12,18 +13,9 @@ export default function Footer() {
           <Logo size="lg" />
           <p className="mt-6 max-w-sm text-bone/60">
             Personal training in bodybuilding and weightlifting, coached by {site.owner}. A unisex gym in {site.locality},{' '}
-            {site.city}.
+            {site.city}, running since {openedOn.getFullYear()}.
           </p>
-          {site.instagram && (
-            <a
-              href={site.instagram}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-6 inline-block text-sm font-semibold uppercase tracking-wider text-blood-light hover:underline"
-            >
-              Follow us on Instagram →
-            </a>
-          )}
+          <SocialLinks className="mt-6" />
         </div>
 
         <div className="md:col-span-3">
@@ -94,6 +86,42 @@ export default function Footer() {
               Contact
             </Link>
           </div>
+        </div>
+        <div className="border-t border-ink-line/50">
+          <p className="mx-auto flex max-w-7xl flex-wrap items-center gap-x-2 gap-y-1 px-5 py-4 text-xs text-bone/35">
+            <span>
+              Website designed &amp; built by <span className="font-semibold text-bone/60">{credit.name}</span>
+              {' · '}
+              {credit.portfolio ? (
+                <a
+                  href={credit.portfolio}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-semibold text-blood-light/80 hover:text-blood-light hover:underline"
+                >
+                  {credit.text}
+                </a>
+              ) : (
+                credit.text
+              )}
+            </span>
+            {credit.phone && (
+              <a
+                href={`https://wa.me/${credit.phone}?text=${encodeURIComponent(`Hi ${credit.name}, I saw the ${site.name} website and want one for my business.`)}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-bone"
+              >
+                WhatsApp {formatPhone(credit.phone)}
+              </a>
+            )}
+            {credit.phone && credit.email && <span aria-hidden>·</span>}
+            {credit.email && (
+              <a href={`mailto:${credit.email}`} className="hover:text-bone">
+                {credit.email}
+              </a>
+            )}
+          </p>
         </div>
       </div>
     </footer>

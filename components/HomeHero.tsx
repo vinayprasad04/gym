@@ -127,6 +127,21 @@ export default function HomeHero() {
           </Link>
         </motion.div>
 
+        {site.trialOffer && (
+          <motion.p className="mt-6 flex items-center gap-2.5 text-sm font-bold uppercase tracking-[0.2em] text-bone" {...fade(1.15)}>
+            <span className="relative flex h-2.5 w-2.5">
+              {!reduce && (
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-blood-light opacity-75" />
+              )}
+              <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-blood-light" />
+            </span>
+            {site.trialOffer}
+            <span className="hidden font-semibold normal-case tracking-normal text-bone/60 sm:inline">
+              — train once, then decide.
+            </span>
+          </motion.p>
+        )}
+
         <motion.div
           className="mt-8 grid max-w-2xl grid-cols-3 divide-x divide-ink-line border-y border-ink-line md:mt-14"
           {...fade(1.25)}

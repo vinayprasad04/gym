@@ -52,6 +52,11 @@ export function CtaBand({
       <Reveal className="relative mx-auto max-w-7xl overflow-hidden rounded-3xl bg-blood px-6 py-14 text-white md:px-16 md:py-20">
         <Emblem className="pointer-events-none absolute -right-16 top-1/2 h-[22rem] w-[22rem] -translate-y-1/2 rotate-12 opacity-[0.12] mix-blend-luminosity md:-right-10 md:h-[30rem] md:w-[30rem]" />
         <div className="relative max-w-2xl">
+          {site.trialOffer && (
+            <p className="mb-5 inline-block rounded-full bg-ink/40 px-4 py-1.5 text-xs font-bold uppercase tracking-[0.2em] text-white">
+              {site.trialOffer}
+            </p>
+          )}
           <h2 className="display text-5xl md:text-7xl">{title}</h2>
           <p className="mt-5 text-lg text-white/80">{text}</p>
           <div className="mt-8 flex flex-wrap gap-3">

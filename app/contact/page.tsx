@@ -1,10 +1,11 @@
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faLocationDot, faPhone, faEnvelope, faClock } from '@fortawesome/free-solid-svg-icons';
+import { faLocationDot, faPhone, faEnvelope, faClock, faHeart } from '@fortawesome/free-solid-svg-icons';
 import Layout from '@/components/Layout';
 import Reveal from '@/components/Reveal';
 import ContactForm from '@/components/ContactForm';
+import SocialLinks from '@/components/SocialLinks';
 import { PageHero } from '@/components/Blocks';
-import { formatPhone, site, whatsappLink } from '@/lib/site';
+import { formatPhone, site, socialLinks, whatsappLink } from '@/lib/site';
 
 export const metadata = {
   title: `Contact | ${site.name}`,
@@ -81,6 +82,15 @@ export default function ContactPage() {
                   <a href={`mailto:${site.email}`} className="mt-1 block text-lg hover:text-blood-light">
                     {site.email}
                   </a>
+                </div>
+              </div>
+            )}
+            {socialLinks.length > 0 && (
+              <div className="flex gap-4 p-6">
+                <FontAwesomeIcon icon={faHeart} className="mt-1 w-5 text-blood-light" />
+                <div>
+                  <p className="text-xs font-semibold uppercase tracking-[0.2em] text-bone/50">Follow us</p>
+                  <SocialLinks className="mt-3" />
                 </div>
               </div>
             )}

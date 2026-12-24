@@ -3,7 +3,7 @@ import Layout from '@/components/Layout';
 import Reveal from '@/components/Reveal';
 import { Emblem } from '@/components/Emblem';
 import { CtaBand, Marquee, PageHero, SectionTitle } from '@/components/Blocks';
-import { facilities, site } from '@/lib/site';
+import { facilities, site, trainers } from '@/lib/site';
 
 export const metadata = {
   title: `About | ${site.name}`,
@@ -48,9 +48,9 @@ export default function AboutPage() {
             centre stage, and personal training is at the heart of what we do.
           </p>
           <p>
-            Every personal training client works directly with {site.owner}. That means a program that fits your body
-            and your schedule, technique you can trust under a heavy bar, and someone who notices when you are ready to
-            push harder.
+            Every personal training client works one-on-one with a coach, {site.owner} or trainer Manish. That means a
+            program that fits your body and your schedule, technique you can trust under a heavy bar, and someone who
+            notices when you are ready to push harder.
           </p>
           <p>
             And it is a unisex gym in the truest sense. Men and women train on the same floor, with the same respect and
@@ -61,30 +61,64 @@ export default function AboutPage() {
 
       <Marquee items={['Form first', 'Lift heavy', 'Eat right', 'Show up', 'Repeat']} />
 
-      {/* Coach */}
-      <section className="mx-auto grid max-w-7xl items-center gap-12 px-5 py-24 md:py-32 lg:grid-cols-2">
-        <Reveal variant="image" className="relative aspect-[4/5] overflow-hidden rounded-2xl lg:order-2">
-          <Image src="/images/spotter-press.jpg" alt="Coach spotting a lifter during a dumbbell press" fill sizes="(min-width:1024px) 50vw, 100vw" className="object-cover" />
-        </Reveal>
-        <div>
-          <SectionTitle eyebrow="Owner & head coach">
-            Meet <span className="text-blood-light">{site.owner}.</span>
+      {/* Coaches */}
+      <section className="mx-auto max-w-7xl px-5 py-24 md:py-32">
+        <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+          <SectionTitle eyebrow="The team">
+            Meet your <span className="text-blood-light">coaches.</span>
           </SectionTitle>
-          <Reveal delay={0.1}>
-            <p className="mt-8 text-lg text-bone/70">
-              {site.owner} owns {site.name} and coaches every personal training client. Bodybuilding and weightlifting
-              are the specialities, from teaching complete beginners the basics to preparing advanced lifters for the
-              stage.
+          <Reveal>
+            <p className="max-w-sm text-bone/60">
+              Two certified coaches, one standard: proper technique, serious programs and honest attention on every
+              member.
             </p>
-            <ul className="mt-8 grid gap-3 sm:grid-cols-2">
-              {['Bodybuilding', 'Weightlifting & strength', 'Muscle gain & fat loss', "Women's training"].map((s) => (
-                <li key={s} className="flex items-center gap-3 rounded-xl border border-ink-line bg-ink-2 px-4 py-3 font-semibold">
-                  <span className="h-2 w-2 rounded-full bg-blood" />
-                  {s}
-                </li>
-              ))}
-            </ul>
           </Reveal>
+        </div>
+        <div className="mt-14 grid gap-6 lg:grid-cols-2">
+          {trainers.map((t, i) => (
+            <Reveal
+              key={t.name}
+              delay={i * 0.1}
+              className="card group relative h-full overflow-hidden p-6 transition-colors duration-500 hover:border-blood/60 md:p-8"
+            >
+              <span
+                aria-hidden
+                className="display pointer-events-none absolute -right-3 -top-8 text-[9rem] leading-none text-bone/[0.04] transition-colors duration-500 group-hover:text-blood/10"
+              >
+                0{i + 1}
+              </span>
+              <div className="relative flex flex-col gap-7 sm:flex-row">
+                <div className="relative w-36 shrink-0 self-start sm:w-40 md:w-48">
+                  <div aria-hidden className="absolute -bottom-2.5 -right-2.5 h-full w-full rounded-xl border-2 border-blood/70" />
+                  <div className="relative aspect-[3/4] overflow-hidden rounded-xl">
+                    <Image
+                      src={t.image}
+                      alt={`${t.name}, ${t.role.toLowerCase()} at ${site.name}`}
+                      fill
+                      sizes="192px"
+                      className="object-cover transition duration-700 group-hover:scale-105"
+                    />
+                    <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-ink/50 via-ink/15 to-ink/15" />
+                  </div>
+                </div>
+                <div className="min-w-0">
+                  <p className="text-xs font-semibold uppercase tracking-[0.25em] text-blood-light">{t.role}</p>
+                  <h3 className="display mt-2 text-4xl md:text-5xl">{t.name}</h3>
+                  <p className="mt-3 text-bone/60">{t.bio}</p>
+                  <ul className="mt-5 flex flex-wrap gap-2">
+                    {t.specialities.map((s) => (
+                      <li
+                        key={s}
+                        className="rounded-full border border-ink-line bg-ink px-3.5 py-1.5 text-xs font-semibold uppercase tracking-wide text-bone/80"
+                      >
+                        {s}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            </Reveal>
+          ))}
         </div>
       </section>
 

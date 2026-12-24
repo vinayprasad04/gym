@@ -2,9 +2,16 @@
 // Fill in the empty fields below: anything left empty is hidden on the site
 // instead of showing a made-up value.
 
+// The gym opened on 10 October 2015 (confirmed by the owner).
+export const openedOn = new Date(2015, 9, 10);
+const yearsOpen = Math.floor((Date.now() - openedOn.getTime()) / (365.25 * 24 * 60 * 60 * 1000));
+
 export const site = {
   name: 'Muscle Build Unisex Gym',
   shortName: 'Muscle Build',
+  // The site's public address (no trailing slash). Used for SEO metadata,
+  // the sitemap and robots.txt. Update when the gym gets its own domain.
+  url: 'https://gym.incomegrow.in',
   tagline: 'Build muscle. Lift heavy. Own it.',
   owner: 'Sahil',
   locality: 'Krishan Vihar',
@@ -15,7 +22,10 @@ export const site = {
   // Phone with country code, digits only, e.g. '919812345678' (also used for WhatsApp)
   phone: '918800561957',
   email: '',
-  instagram: '', // full URL, e.g. 'https://instagram.com/musclebuildgym'
+  // Social profiles (full URLs). Leave empty to hide a link.
+  instagram: 'https://www.instagram.com/sahilsheikh123',
+  youtube: 'https://www.youtube.com/@sahil_sheikh123',
+  facebook: 'https://www.facebook.com/sahil.sheikh.798',
 
   // e.g. [{ days: 'Mon – Sat', time: '5:30 AM – 10:30 PM' }, { days: 'Sunday', time: 'Closed' }]
   hours: [
@@ -25,9 +35,13 @@ export const site = {
 
   monthlyFee: 1000,
 
-  // How long the gym has been running, as shown on the site (e.g. '10+', '12', '15').
-  // Set the exact number once confirmed with the owner.
-  yearsRunning: '10+',
+  // One-line offer shown in the home hero, on the pricing page and in the
+  // CTA band on every page. Leave empty ('') to hide it everywhere.
+  trialOffer: 'One day free trial',
+
+  // How long the gym has been running, computed from openedOn above
+  // (refreshes whenever the site is rebuilt/deployed).
+  yearsRunning: `${yearsOpen}+`,
 
   // Google Maps "Share → Embed a map" src for the gym's listing (contact page)
   mapEmbed:
@@ -35,6 +49,51 @@ export const site = {
   // Search text for the "Get directions" link
   mapQuery: 'Muscle build unisex gym, Krishan Vihar, New Delhi',
 };
+
+export type Trainer = {
+  name: string;
+  role: string;
+  image: string; // real photo in /public/images
+  bio: string;
+  specialities: string[];
+};
+
+// The coaching team, in display order. Photos are real photos supplied by the gym.
+export const trainers: Trainer[] = [
+  {
+    name: 'Sahil',
+    role: 'Owner & certified head coach',
+    image: '/images/coach-sahil.jpg',
+    bio: 'Sahil owns the gym and leads all personal training, from teaching complete beginners the basics to preparing advanced lifters for the stage.',
+    specialities: ['Bodybuilding', 'Weightlifting & strength', 'Muscle gain & fat loss', "Women's training"],
+  },
+  {
+    name: 'Manish',
+    role: 'Certified trainer',
+    image: '/images/coach-manish.jpg',
+    bio: 'Manish trains clients across the same specialities as Sahil: checking your form, guiding you through your program and pushing you when you need it.',
+    specialities: ['Bodybuilding', 'Weightlifting & strength', 'Muscle gain & fat loss', "Women's training"],
+  },
+];
+
+// Developer credit shown in the footer of every page.
+// Leave any field empty ('') to hide that link.
+export const credit = {
+  name: 'Vinay Prasad',
+  text: 'Want a website like this for your business?',
+  portfolio: 'https://portfolio.incomegrow.in',
+  phone: '919910277360', // digits only, with country code; used for WhatsApp
+  email: 'vinay.qss@gmail.com',
+};
+
+export type SocialLabel = 'Instagram' | 'YouTube' | 'Facebook';
+
+// Non-empty social profiles, in display order (footer and contact page).
+export const socialLinks: { label: SocialLabel; href: string }[] = [
+  { label: 'Instagram' as const, href: site.instagram },
+  { label: 'YouTube' as const, href: site.youtube },
+  { label: 'Facebook' as const, href: site.facebook },
+].filter((s) => s.href);
 
 export function formatPhone(phone: string) {
   const d = phone.replace(/\D/g, '');

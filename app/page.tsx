@@ -141,12 +141,22 @@ export default function HomePage() {
 
       {/* Coach */}
       <section className="mx-auto grid max-w-7xl items-center gap-12 px-5 py-24 md:py-32 lg:grid-cols-2">
-        <Reveal variant="image" className="relative aspect-[4/5] overflow-hidden rounded-2xl">
-          <Image src="/images/bench-spot.jpg" alt="Coach spotting a client on the bench press" fill sizes="(min-width:1024px) 50vw, 100vw" className="object-cover" />
-          <div className="absolute left-5 top-5 rounded-full bg-blood px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-white">
-            1-on-1 coaching
-          </div>
-        </Reveal>
+        <div className="relative mx-auto w-full max-w-sm lg:mx-0">
+          <div aria-hidden className="absolute -bottom-3 -right-3 h-full w-full rounded-2xl border-2 border-blood/70" />
+          <Reveal variant="image" className="relative aspect-[3/4] overflow-hidden rounded-2xl">
+            <Image
+              src="/images/coach-sahil.jpg"
+              alt={`${site.owner}, owner and head coach, at a weightlifting competition`}
+              fill
+              sizes="(min-width:1024px) 384px, 90vw"
+              className="object-cover"
+            />
+            <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-ink/50 via-ink/15 to-ink/15" />
+            <div className="absolute left-4 top-4 rounded-full bg-blood px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-white">
+              Owner & certified head coach
+            </div>
+          </Reveal>
+        </div>
         <div>
           <SectionTitle eyebrow="Meet your coach">
             Train with <span className="text-blood-light">{site.owner}.</span>
@@ -157,12 +167,12 @@ export default function HomePage() {
               people get real coaching instead of a key card and a nod.
             </p>
             <p className="mt-4 text-lg text-bone/70">
-              Every client trains one-on-one with {site.owner}: a program written for you, form checked on every rep,
-              diet guidance that fits your routine, and a coach who pushes you on the days you don&apos;t want to be
-              pushed.
+              Every client trains one-on-one with a certified coach, {site.owner} or trainer Manish: a program written for you,
+              form checked on every rep, diet guidance that fits your routine, and a coach who pushes you on the days
+              you don&apos;t want to be pushed.
             </p>
             <Link href="/about" className="btn-ghost mt-10">
-              About the gym
+              Meet the coaches
             </Link>
           </Reveal>
         </div>

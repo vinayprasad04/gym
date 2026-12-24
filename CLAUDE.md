@@ -50,7 +50,10 @@ Also used: `NEXTAUTH_SECRET`, `NEXTAUTH_URL`, `SITE_URL` (links in emails), `SMT
 - Motion uses framer-motion. `Reveal` fades content in on scroll, and `variant="image"` gives photos a wipe reveal. `HomeHero` and `PageHero` add parallax and headline animation. Every animation checks `useReducedMotion`. Keep that.
 - Logo: `components/Emblem.tsx` (a red badge with a man and a woman lifting). The same artwork is in `app/icon.svg` (favicon) and `public/brand/` (exports). Change them together.
 - Contact form: `components/ContactForm.tsx` → `POST /api/contact`. It validates, uses a honeypot field (`company`), saves an `Enquiry` (`lib/models/Enquiry.ts`), and emails `CONTACT_TO` or `SMTP_USER`. It succeeds if either the save or the email works.
-- Photos in `public/images/` are Unsplash stock placeholders until real gym photos arrive. Don't use them to claim they show the actual gym or Sahil.
+- Trainers: the `trainers` array in `lib/site.ts` (Sahil, owner/head coach; Manish, trainer) drives "Meet your coaches" on `/about` and the coach section on the home page.
+- SEO: `app/layout.tsx` holds the keyword metadata, Open Graph tags and a schema.org `HealthClub` JSON-LD block (address, hours, geo, founded 2015-10-10). `app/sitemap.ts` → `/sitemap.xml`, `app/robots.ts` → `/robots.txt` (member/admin pages disallowed). `site.url` in `lib/site.ts` is the public address (currently `gym.incomegrow.in`); update it if the domain changes.
+- `site.trialOffer` ("One day free trial") shows in the home hero, pricing card and CtaBand; empty hides it. `openedOn` (10 Oct 2015) drives the computed `yearsRunning` and the footer "since 2015". The `credit` object is the developer's footer credit (Vinay Prasad) — keep it.
+- Photos in `public/images/` are Unsplash stock placeholders until real gym photos arrive, **except** `coach-sahil.jpg` and `coach-manish.jpg`, which are real photos supplied by the owner. Don't use stock photos to claim they show the actual gym or its coaches.
 
 ## Two auth systems: read this first
 

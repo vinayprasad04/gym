@@ -2,7 +2,7 @@ import Link from 'next/link';
 import Layout from '@/components/Layout';
 import Reveal from '@/components/Reveal';
 import { CtaBand, PageHero, SectionTitle } from '@/components/Blocks';
-import { site } from '@/lib/site';
+import { formatPhone, site } from '@/lib/site';
 
 export const metadata = {
   title: `Pricing | ${site.name}`,
@@ -39,8 +39,12 @@ const faqs = [
     a: `Yes. ${site.name} is a unisex gym, and women get the same serious coaching, with programs built around their goals.`,
   },
   {
+    q: 'Can I get a refund or extend my dates?',
+    a: 'No. Once a fee is paid, it is not refunded or transferred, and the membership period is not extended for missed days. Please be sure before you pay.',
+  },
+  {
     q: 'How do I join?',
-    a: 'Fill in the contact form or visit the gym. We will get back to you, show you around and help you pick a plan.',
+    a: `Fill in the contact form, call or WhatsApp us on ${formatPhone(site.phone)}, or just visit the gym. Your first day is a free trial, so you can train once before you decide.`,
   },
 ];
 
@@ -57,7 +61,12 @@ export default function PricingPage() {
 
       <section className="mx-auto max-w-7xl px-5 py-20 md:py-28">
         <div className="grid gap-5 lg:grid-cols-2">
-          <Reveal className="card flex h-full flex-col p-8 md:p-12">
+          <Reveal className="card relative flex h-full flex-col p-8 md:p-12">
+            {site.trialOffer && (
+              <span className="mb-5 self-start rounded-full bg-blood px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-white sm:absolute sm:right-6 sm:top-6 sm:mb-0">
+                {site.trialOffer}
+              </span>
+            )}
             <p className="eyebrow">Gym membership</p>
             <p className="mt-8 flex flex-wrap items-baseline gap-x-3 gap-y-1">
               <span className="display text-7xl sm:text-8xl md:text-9xl">{fee}</span>
@@ -102,6 +111,15 @@ export default function PricingPage() {
             </Link>
           </Reveal>
         </div>
+        <Reveal delay={0.15}>
+          <p className="mt-6 text-sm text-bone/50">
+            Please note: fees once paid are not refunded, transferred or extended. See the{' '}
+            <Link href="/terms" className="font-semibold text-blood-light hover:underline">
+              gym rules &amp; terms
+            </Link>
+            .
+          </p>
+        </Reveal>
       </section>
 
       <section className="border-t border-ink-line bg-ink-2 py-24 md:py-32">
